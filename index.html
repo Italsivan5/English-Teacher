@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>המורה לאנגלית שלי | My English Teacher</title>
+<meta name="theme-color" content="#ff6b6b" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n-he="🦉 בואו נלמד אנגלית ביחד!" data-i18n-en="🦉 Let's Learn English Together!">🦉 בואו נלמד אנגלית ביחד!</h1>
+      <p data-i18n-he="אוצר מילים, דקדוק ושיחה - בקצב שלך, בכיף!" data-i18n-en="Vocabulary, grammar and conversation - at your pace, and fun!">אוצר מילים, דקדוק ושיחה - בקצב שלך, בכיף!</p>
+    </section>
+
+    <!-- Profile picker (shown when no active profile) -->
+    <section id="profile-picker-section" class="card" style="display:none;">
+      <h2 data-i18n-he="מי לומד היום?" data-i18n-en="Who's learning today?">מי לומד היום?</h2>
+      <div id="profile-list" class="profile-grid"></div>
+
+      <div id="new-profile-form" style="text-align:center; margin-top: 20px;">
+        <h3 data-i18n-he="הוספת פרופיל חדש" data-i18n-en="Add a new profile">הוספת פרופיל חדש</h3>
+        <input type="text" id="new-profile-name" placeholder="שם / Name" style="margin: 0 auto; display:block;" />
+        <div class="avatar-picker" id="avatar-picker"></div>
+        <button id="create-profile-btn" class="btn btn-primary" data-i18n-he="צור פרופיל" data-i18n-en="Create Profile">צור פרופיל</button>
+      </div>
+    </section>
+
+    <!-- Main dashboard (shown when a profile is active) -->
+    <section id="dashboard-section" style="display:none;">
+      <div style="text-align:center; margin-bottom: 20px;">
+        <button id="switch-profile-btn" class="btn btn-outline" data-i18n-he="החלף פרופיל" data-i18n-en="Switch Profile">החלף פרופיל</button>
+      </div>
+
+      <div class="grid">
+        <a href="pages/vocabulary.html" class="phase-card vocabulary">
+          <div class="emoji">📚</div>
+          <h2 data-i18n-he="שלב 1: אוצר מילים" data-i18n-en="Phase 1: Vocabulary">שלב 1: אוצר מילים</h2>
+          <p data-i18n-he="3000 מילות היסוד באנגלית" data-i18n-en="The 3000 essential English words">3000 מילות היסוד באנגלית</p>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="vocab-progress-fill" style="width:0%"></div></div>
+          <span id="vocab-progress-text">0%</span>
+        </a>
+        <a href="pages/grammar.html" class="phase-card grammar">
+          <div class="emoji">🧩</div>
+          <h2 data-i18n-he="שלב 2: דקדוק" data-i18n-en="Phase 2: Grammar">שלב 2: דקדוק</h2>
+          <p data-i18n-he="חוקי השפה בדרך פשוטה וברורה" data-i18n-en="Language rules made simple and clear">חוקי השפה בדרך פשוטה וברורה</p>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="grammar-progress-fill" style="width:0%"></div></div>
+          <span id="grammar-progress-text">0%</span>
+        </a>
+        <a href="pages/conversation.html" class="phase-card conversation">
+          <div class="emoji">💬</div>
+          <h2 data-i18n-he="שלב 3: שיחה" data-i18n-en="Phase 3: Conversation">שלב 3: שיחה</h2>
+          <p data-i18n-he="תרגול דיבור אמיתי באנגלית" data-i18n-en="Real speaking practice in English">תרגול דיבור אמיתי באנגלית</p>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="convo-progress-fill" style="width:0%"></div></div>
+          <span id="convo-progress-text">0%</span>
+        </a>
+      </div>
+
+      <p style="text-align:center; margin-top: 24px; opacity:0.7;" data-i18n-he="💡 אפשר לעבור בין השלבים בכל רגע, בהתאם לרמה שלך" data-i18n-en="💡 You can switch between phases anytime, at your own level">
+        💡 אפשר לעבור בין השלבים בכל רגע, בהתאם לרמה שלך
+      </p>
+    </section>
+  </main>
+
+  <footer data-i18n-he="נבנה באהבה למען הילדים שלי 💛" data-i18n-en="Built with love for my kids 💛">נבנה באהבה למען הילדים שלי 💛</footer>
+
+  <script src="js/app.js"></script>
+  <script src="data/vocabulary.data.js"></script>
+  <script src="data/grammar.data.js"></script>
+  <script src="data/conversation.data.js"></script>
+  <script src="js/home.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

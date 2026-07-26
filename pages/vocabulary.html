@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>אוצר מילים | Vocabulary</title>
+<meta name="theme-color" content="#6bcB77" />
+<link rel="manifest" href="../manifest.json" />
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n-he="📚 אוצר מילים" data-i18n-en="📚 Vocabulary">📚 אוצר מילים</h1>
+      <p data-i18n-he="בחר/י רמה ויחידה כדי להתחיל ללמוד" data-i18n-en="Choose a level and unit to start learning">בחר/י רמה ויחידה כדי להתחיל ללמוד</p>
+    </section>
+
+    <div id="level-select-view">
+      <div id="level-tabs" class="level-tabs"></div>
+      <div id="unit-grid" class="unit-grid"></div>
+    </div>
+
+    <div id="activity-view" class="activity-shell" style="display:none;">
+      <button id="back-to-units-btn" class="btn btn-outline" data-i18n-he="⬅ חזרה ליחידות" data-i18n-en="⬅ Back to Units">⬅ חזרה ליחידות</button>
+      <div class="activity-progress" id="activity-progress"></div>
+      <div id="activity-content"></div>
+    </div>
+  </main>
+
+  <footer data-i18n-he="נבנה באהבה למען הילדים שלי 💛" data-i18n-en="Built with love for my kids 💛">נבנה באהבה למען הילדים שלי 💛</footer>
+
+  <script src="../js/app.js"></script>
+  <script src="../data/vocabulary.data.js"></script>
+  <script src="../js/vocabulary.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('../service-worker.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
